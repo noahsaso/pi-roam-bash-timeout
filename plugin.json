@@ -3,7 +3,7 @@
 	"name": "noahsaso.bash-timeout",
 	"version": "0.1.0",
 	"title": "Bash timeout",
-	"description": "Gives agents' bash commands a time limit when they set none, 10 minutes at first, so a command that hangs doesn't hold its agent up for hours.",
+	"description": "Gives agents' bash commands a time limit when they set none, 15 minutes at first, so a command that hangs doesn't hold its agent up for hours.",
 	"icon": "terminal",
 	"requires": ["pi.harness", "pi.tools"]
 }

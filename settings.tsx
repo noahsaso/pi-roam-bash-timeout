@@ -17,7 +17,7 @@ import { DEFAULT_SECONDS, type LimitKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 
 /** The limits offered, in seconds, and none last. */
-const PRESETS = [120, 300, 600, 1_200, 1_800, 3_600, 0] as const;
+const PRESETS = [120, 300, 600, 900, 1_200, 1_800, 3_600, 0] as const;
 
 /** What the Settings part reads. */
 export const SETTINGS_READ = ["seconds"] as const;
@@ -70,7 +70,7 @@ export function LimitSettings({ held, readOnly }: ThingSettingsProps<typeof Limi
 	);
 }
 
-/** A limit of a place's own, 10 minutes until another is picked. */
+/** A limit of a place's own, 15 minutes until another is picked. */
 export function LimitMake({ blocked, onState }: MakeProps<{ readonly seconds?: number }>) {
 	const [seconds, setSeconds] = useState<number>(DEFAULT_SECONDS);
 	useMakeState(onState, () => ({ kind: "ready", input: { seconds } }), [seconds]);

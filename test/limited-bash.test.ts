@@ -14,11 +14,14 @@ function wrapped(seconds: number): ToolRegistration {
 }
 
 it("names the limit in the description and at the parameter", () => {
-	const { name, description, parameters } = wrapped(600);
+	const { name, description, parameters } = wrapped(900);
 	assert.equal(name, "bash");
-	assert.match(description, /^Execute a bash command .* Without a timeout, a command is stopped after 10 minutes/);
+	assert.match(
+		description,
+		/^Execute a bash command .* A command without `timeout` is stopped after 15 minutes \(900 seconds\): .* set a longer `timeout` on the first try/,
+	);
 	const { timeout } = (parameters as { properties: { timeout: { description: string } } }).properties;
-	assert.equal(timeout.description, "Timeout in seconds (optional, default 600)");
+	assert.equal(timeout.description, "Timeout in seconds (optional, default 900)");
 	assert.doesNotMatch(JSON.stringify(parameters), /no default/);
 });
 

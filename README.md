@@ -3,7 +3,7 @@
 Agents' bash commands have no time limit in Pi Roam unless the agent sets one. A command that hangs, such as a browser
 test that never ends, then holds its agent up for hours while it still says "working".
 
-This plugin gives such commands a limit: 10 minutes at first.
+This plugin gives such commands a limit: 15 minutes at first.
 
 - **A timeout the agent sets always counts**, also a longer one, for a slow build or download.
 - **At the limit** the command and the processes it started are stopped. The agent gets the output so far and is told

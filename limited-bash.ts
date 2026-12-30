@@ -25,8 +25,9 @@ function limited(tool: ToolRegistration, seconds: number): ToolRegistration {
 	return {
 		...tool,
 		description:
-			`${tool.description} Without a timeout, a command is stopped after ${spoken(seconds)}: set a longer one for a ` +
-			"build, test run or download that needs it, and don't run servers or watchers in the foreground.",
+			`${tool.description} A command without \`timeout\` is stopped after ${spoken(seconds)} (${seconds} seconds): if it may ` +
+			"take longer (a build, a full test run, a download), set a longer `timeout` on the first try. Don't run servers or " +
+			"watchers in the foreground.",
 		parameters: describedTimeout(tool.parameters, seconds),
 		execute: async (given, api, context) => {
 			// Checked against the tool's own parameters, an object's.

@@ -8,7 +8,7 @@ import { messages } from "./messages.ts";
 import { timeoutPlugin } from "./plugin.ts";
 
 /** The limit before anyone changes it, in seconds. */
-export const DEFAULT_SECONDS = 600;
+export const DEFAULT_SECONDS = 900;
 
 /** A limit in seconds, a day at most; 0: none. */
 export const Seconds = int({ min: 0, max: 86_400 });

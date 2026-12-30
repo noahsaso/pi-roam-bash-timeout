@@ -25,7 +25,7 @@ it("shows the limit in Settings and takes another", { timeout: 20_000 }, async (
 		const { thing } = await server.host.get(OneThing, { kind: LimitKind.name }, context);
 		const limit = await until(thing, (id) => id !== "", within("Pi's limit", context));
 		await page.open(`/w/${pi}/t/${limit}/-/~settings?app=pi.coding.app`);
-		await browser.wait(`document.querySelector('[data-bash-timeout="600"]') !== null`);
+		await browser.wait(`document.querySelector('[data-bash-timeout="900"]') !== null`);
 		if (process.env.SHOT) await browser.screenshot(process.env.SHOT);
 		await browser.click(`[data-bash-timeout] button, button[data-bash-timeout]`);
 		await browser.wait(

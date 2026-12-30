@@ -107,7 +107,7 @@ it("holds for a script's commands and a subagent's", async () => {
 
 it("takes a changed limit at the next command, and a session's own over Pi's", async () => {
 	await sessionsAnswer(world, [
-		bash({ command: "sleep 2; echo ten minutes" }),
+		bash({ command: "sleep 2; echo as it comes" }),
 		"First.",
 		bash({ command: "sleep 300" }),
 		"Second.",
@@ -116,7 +116,7 @@ it("takes a changed limit at the next command, and a session's own over Pi's", a
 	]);
 	const session = await newSession(world, "Desk");
 	await say(world, session, "With the limit as it comes");
-	assert.match(await saidOf(world, session, "First."), /ten minutes/);
+	assert.match(await saidOf(world, session, "First."), /as it comes/);
 	await limitPi(world, 1);
 	await say(world, session, "With a second");
 	assert.match(await saidOf(world, session, "Second."), /default limit of 1 second/);
